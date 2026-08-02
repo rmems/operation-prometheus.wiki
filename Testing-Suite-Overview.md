@@ -1,0 +1,133 @@
+<!-- Cubic wiki source=rmems/operation-prometheus export=rmems-operation-prometheus-wiki-v1.md page=page-home+siblings mirrored_by=Grok Build: Grok 4.5 (high) date=2026-08-02 -->
+
+# Testing Suite Overview
+
+The Operation Prometheus testing suite is designed to ensure the integrity of engineering trajectory extraction, normalization, and sanitization. It focuses on validating that raw GitHub data is correctly transformed into schema-compliant JSONL formats while rigorously filtering bot noise and redacting sensitive information such as credentials and local paths.
+
+The suite utilizes `pytest` as the primary test runner and `ruff` for linting. It leverages a combination of unit tests for logic validation and integration tests using mocked GitHub API clients and local fixtures to simulate data collection workflows.
+Sources: [AGENTS.md:27-35](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/AGENTS.md#L27-L35), [STATUS.md:38-42](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/STATUS.md#L38-L42), [tests/test_collect_and_normalize.py:1-25](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/tests/test_collect_and_normalize.py#L1-L25)
+
+## Test Architecture and Data Flow
+
+The testing framework is structured to validate the pipeline from raw GitHub API responses to the final normalized trajectory. It relies heavily on local JSON fixtures that mimic GitHub REST API payloads.
+
+```mermaid
+flowchart TD
+    subgraph TestEnvironment [Test Environment]
+        FakeClient[Fake GitHub Client]
+        Fixtures[(JSON Fixtures)]
+        Schemas[JSON Schemas]
+    end
+
+    subgraph Logic [Scripts/Lib Logic]
+        Normalize[normalize.py]
+        Bots[bots.py]
+        Secrets[secrets.py]
+    end
+
+    FakeClient -->|Loads| Fixtures
+    Fixtures -->|Raw Record| Normalize
+    Normalize -->|Filters Noise| Bots
+    Normalize -->|Redacts| Secrets
+    Normalize -->|Validates Against| Schemas
+    Logic -->|Assertions| Pytest[Pytest Runner]
+```
+The diagram shows how `FakeClient` simulates the GitHub API by loading local fixtures, which are then processed by the normalization logic and validated against project schemas.
+Sources: [tests/test_collect_and_normalize.py:28-66](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/tests/test_collect_and_normalize.py#L28-L66), [tests/test_bots_and_secrets.py:10-15](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/tests/test_bots_and_secrets.py#L10-L15)
+
+## Key Components
+
+### Collector and Normalizer Testing
+This component validates the assembly of raw records and their conversion into `pr_trajectory` objects. A `FakeClient` class mocks the GitHub client, mapping specific API paths (e.g., `/repos/rmems/corinth-canal/pulls/89`) to local fixture files like `pull_89.json` and `files_89.json`.
+Sources: [tests/test_collect_and_normalize.py:28-66](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/tests/test_collect_and_normalize.py#L28-L66)
+
+| Function/Class | Purpose |
+| :--- | :--- |
+| `FakeClient` | Mocks GitHub REST API methods `get_json`, `get_text`, and `get_all` using local files. |
+| `test_collect_pr_fixture` | Verifies that the collector correctly assembles a raw record from mocked API responses. |
+| `test_normalize_validates_against_schema` | Ensures normalized trajectories adhere to `pr_trajectory.schema.json`. |
+| `test_extract_validation` | Validates logic for determining if CI/tests passed or failed based on prose and check status. |
+Sources: [tests/test_collect_and_normalize.py:69-105](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/tests/test_collect_and_normalize.py#L69-L105), [scripts/lib/normalize.py:348-439](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/scripts/lib/normalize.py#L348-L439)
+
+### Bot Filtering and Boilerplate Stripping
+The suite includes rigorous testing of the `bots.py` module to ensure that automated reviewer signals (e.g., from `CodeAnt`, `Macroscope`, or `Copilot`) are either stripped from descriptions or excluded from engineering review signals.
+Sources: [scripts/lib/bots.py:1-137](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/scripts/lib/bots.py#L1-L137), [tests/test_bots_and_secrets.py:18-87](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/tests/test_bots_and_secrets.py#L18-L87)
+
+```mermaid
+sequenceDiagram
+    participant T as Test Case
+    participant B as bots.py (strip_bot_boilerplate)
+    participant M as Matchers (Regex)
+
+    T->>B: Input Markdown with Bot Footer
+    B->>M: Apply _CURSOR_BLOCK / _DEVIN_BLOCK
+    B->>M: Apply _NOTE_BLOCK (Macroscope)
+    B->>M: Apply _GEMINI_IMPORTANT_BLOCK
+    M-->>B: Cleaned Text Segments
+    B-->>T: Stripped Markdown
+```
+The sequence diagram illustrates the multi-stage regex application used to clean bot-generated content from PR bodies.
+Sources: [scripts/lib/bots.py:80-137](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/scripts/lib/bots.py#L80-L137), [tests/test_bots_and_secrets.py:35-87](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/tests/test_bots_and_secrets.py#L35-L87)
+
+### Secret Redaction and Sanitization
+Testing for `lib.secrets` ensures that no sensitive data is committed to the repository. The suite checks for the redaction of:
+*   GitHub Tokens (`ghp_...`)
+*   OpenAI API Keys (`sk-proj-...`)
+*   Home directory paths (e.g., `/home/user/` or `/Users/alice/`)
+*   Slack webhooks and PEM private keys
+Sources: [tests/test_bots_and_secrets.py:112-166](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/tests/test_bots_and_secrets.py#L112-L166), [scripts/lib/normalize.py:539-550](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/scripts/lib/normalize.py#L539-L550)
+
+## Validation Logic Testing
+A critical part of the suite is testing the complex heuristics used to determine the `result` of a validation event (pass/fail/flaky) from unstructured text in PR bodies.
+
+### Expected Failure Heuristics
+The normalizer must distinguish between a genuine test failure and a "negative test" where a failure is the expected and successful outcome.
+Sources: [scripts/lib/normalize.py:293-345](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/scripts/lib/normalize.py#L293-L345), [tests/test_collect_and_normalize.py:390-488](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/tests/test_collect_and_normalize.py#L390-L488)
+
+| Scenario | Logic Checked | Expected Result |
+| :--- | :--- | :--- |
+| "Invalid fixture fails as expected" | `_EXPECTED_FAILURE_CUE` | `pass` |
+| "Expected failure did not occur" | `_EXPECTED_FAILURE_CONTRADICTED` | `fail` |
+| "CI checks failed on Linux" | `_FAIL_WORD` without cue | `fail` |
+| "0 tests failed" | `zero_failures` regex | `pass` |
+Sources: [scripts/lib/normalize.py:348-420](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/scripts/lib/normalize.py#L348-L420), [tests/test_collect_and_normalize.py:126-135, 471-488](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/tests/test_collect_and_normalize.py#L126-L135)
+
+## Execution Procedures
+Developers are instructed to run the testing suite before every commit to ensure schema compliance and data hygiene.
+
+```bash
+## Run linting
+ruff check scripts/
+
+## Run unit and integration tests
+pytest -q
+
+## Run trajectory validation against strict policy
+python scripts/validate_jsonl.py --strict-policy datasets/jsonl/*.jsonl
+```
+Sources: [AGENTS.md:27-35](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/AGENTS.md#L27-L35), [STATUS.md:38-42](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/STATUS.md#L38-L42)
+
+## Summary
+The Testing Suite Overview demonstrates a robust framework for validating the lifecycle of a software engineering trajectory. By combining mocked API interactions, schema validation, and sophisticated text analysis for bot filtering and secret redaction, the suite ensures that only high-quality, sanitized data enters the project's datasets.
+
+### Testing Collection & Normalization
+
+<details>
+<summary>Relevant source files</summary>
+
+The following files were used as context for generating this wiki page:
+
+- [tests/test_collect_and_normalize.py](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/tests/test_collect_and_normalize.py)
+- [scripts/lib/normalize.py](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/scripts/lib/normalize.py)
+- [scripts/lib/bots.py](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/scripts/lib/bots.py)
+- [tests/test_bots_and_secrets.py](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/tests/test_bots_and_secrets.py)
+- [schemas/pr_trajectory.schema.json](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/schemas/pr_trajectory.schema.json)
+- [README.md](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/README.md)
+
+</details>
+
+---
+
+*Last updated: 2026-08-02*
+*Updated by: Grok Build: Grok 4.5 (high)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/operation-prometheus) · local export `rmems-operation-prometheus-wiki-v1.md` · package tip `50ae733` (main @ 0.1.0)*
