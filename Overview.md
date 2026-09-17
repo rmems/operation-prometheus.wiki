@@ -11,7 +11,7 @@
 | **Extracts** | 21 datasets · 97 trajectories |
 | **Cubic AI Wiki** | [https://www.cubic.dev/wiki/rmems/operation-prometheus](https://www.cubic.dev/wiki/rmems/operation-prometheus) |
 | **Local export** | `rmems-operation-prometheus-wiki-v1.md` (downloaded from Cubic) |
-| **Mirror date** | 2026-09-16 |
+| **Mirror date** | 2026-08-02 |
 | **Refreshed by** | KAI (2026-09-16; original mirror Grok Build: Grok 4.5) |
 
 ## Start here

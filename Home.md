@@ -12,11 +12,11 @@ Software-engineering trajectory forge: extract high-signal artifacts from public
 | **Live wiki** | https://github.com/rmems/operation-prometheus/wiki |
 | **Extracts** | 21 datasets · 97 trajectories (per STATUS.md, 2026-09-04) |
 | **Original mirror** | Cubic AI Wiki export `rmems-operation-prometheus-wiki-v1.md` |
-| **Mirror date** | 2026-09-16 |
+| **Mirror date** | 2026-08-02 |
 
 ## Attribution
 
-- **Original mirror by:** Grok Build: Grok 4.5 (high) — Cubic AI Wiki export `rmems-operation-prometheus-wiki-v1.md` (2026-09-16)
+- **Original mirror by:** Grok Build: Grok 4.5 (high) — Cubic AI Wiki export `rmems-operation-prometheus-wiki-v1.md` (2026-08-02)
 - **Refreshed by:** KAI (2026-09-16) — new pages for the v0.7 pipeline (Trajectory v1, Event Collector, Eligibility Ledger, Corpus Shard Merge); stats/version/tip updated
 - **Package source of truth:** https://github.com/rmems/operation-prometheus @ `ecf551e`
 
@@ -84,7 +84,7 @@ Issue → Implementation → Review → Fix → Validation → Merge
 - Cubic AI Wiki: https://www.cubic.dev/wiki/rmems/operation-prometheus
 - Local dump: `rmems-operation-prometheus-wiki-v1.md` (Cubic export)
 - Mirrored by: Grok Build: Grok 4.5 (high)
-- Mirror date: 2026-09-16
+- Mirror date: 2026-08-02
 
 
 ---
