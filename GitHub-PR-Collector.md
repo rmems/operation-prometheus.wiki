@@ -121,6 +121,6 @@ The following files were used as context for generating this wiki page:
 
 ---
 
-*Last updated: 2026-09-16*
-*Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/operation-prometheus) · local export `rmems-operation-prometheus-wiki-v1.md` · package tip `ecf551e` (main @ 0.1.0)*
+*Last updated: September 17, 2026*
+*Updated by: KAI (wiki refresh)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/operation-prometheus) · local export `rmems-operation-prometheus-wiki-v1.md` · package tip `ecf551e` (main @ 0.6.0)*

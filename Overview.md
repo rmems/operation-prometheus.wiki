@@ -37,6 +37,6 @@ Focus on engineering trajectories (Issue → Implementation → Review → Fix �
 
 ---
 
-*Last updated: 2026-09-16*
-*Updated by: Grok Build: Grok 4.5 (high)*
+*Last updated: September 17, 2026*
+*Updated by: KAI (wiki refresh)*
 *Sources: Cubic AI Wiki · local export `rmems-operation-prometheus-wiki-v1.md` · package tip `ecf551e` (main @ 0.6.0) · refreshed by KAI*

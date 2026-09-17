@@ -63,3 +63,9 @@ Closes the v1 fabrication loophole where an event could validate with empty arti
 - [Event Collector](Event-Collector)
 - [Eligibility Ledger](Eligibility-Ledger)
 - [Dataset Validator](Dataset-Validator)
+
+---
+
+*Last updated: September 17, 2026*
+*Updated by: KAI (wiki refresh)*
+*Package tip: `ecf551e` (main @ 0.6.0)*

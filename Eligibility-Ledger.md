@@ -60,3 +60,9 @@ The source-repo inventory was rewritten from a live 2026-08 scan (GH#41); per-re
 - [Corpus Shard Merge](Corpus-Shard-Merge)
 - [Trajectory v1 Schema](Trajectory-v1-Schema)
 - [Data Policy & Hygiene](Data-Policy-and-Hygiene)
+
+---
+
+*Last updated: September 17, 2026*
+*Updated by: KAI (wiki refresh)*
+*Package tip: `ecf551e` (main @ 0.6.0)*

@@ -46,3 +46,9 @@ The output is a single corpus manifest (`corpus_global_manifest.schema.json`) co
 - [Eligibility Ledger](Eligibility-Ledger)
 - [Trajectory v1 Schema](Trajectory-v1-Schema)
 - [Dataset Cards & Manifests](Dataset-Cards-and-Manifests)
+
+---
+
+*Last updated: September 17, 2026*
+*Updated by: KAI (wiki refresh)*
+*Package tip: `ecf551e` (main @ 0.6.0)*

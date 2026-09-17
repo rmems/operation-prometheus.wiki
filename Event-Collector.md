@@ -60,3 +60,9 @@ Inventory-driven collection emits [Trajectory v1](Trajectory-v1-Schema) records:
 - [Eligibility Ledger](Eligibility-Ledger)
 - [Corpus Shard Merge](Corpus-Shard-Merge)
 - [Data Policy & Hygiene](Data-Policy-and-Hygiene)
+
+---
+
+*Last updated: September 17, 2026*
+*Updated by: KAI (wiki refresh)*
+*Package tip: `ecf551e` (main @ 0.6.0)*
