@@ -2,25 +2,23 @@
 
 Software-engineering trajectory forge: extract high-signal artifacts from public repositories into structured datasets for coding assistants, research agents, and neuromorphic experiments.
 
-*Wiki mirror date: **2026-08-02***
+*Wiki refreshed: **2026-09-16** (KAI; original 2026-08-02 mirror via Cubic AI Wiki export)*
 
 | | |
 |--|--|
-| **Version** | 0.1.0 |
-| **Tip (main)** | `50ae733` |
+| **Version** | 0.6.0 (collector/library `scripts/lib/__init__.py`) |
+| **Tip (main)** | `ecf551e` |
 | **Repo** | https://github.com/rmems/operation-prometheus |
 | **Live wiki** | https://github.com/rmems/operation-prometheus/wiki |
-| **Cubic AI Wiki** | https://www.cubic.dev/wiki/rmems/operation-prometheus |
-| **Local export** | `rmems-operation-prometheus-wiki-v1.md` |
-| **Mirror date** | 2026-08-02 |
+| **Extracts** | 21 datasets · 97 trajectories (per STATUS.md, 2026-09-04) |
+| **Original mirror** | Cubic AI Wiki export `rmems-operation-prometheus-wiki-v1.md` |
+| **Mirror date** | 2026-09-16 |
 
 ## Attribution
 
-- **Maintained by:** Grok Build: Grok 4.5 (high)
-- **Primary outline source:** Cubic AI Wiki — https://www.cubic.dev/wiki/rmems/operation-prometheus
-- **Local export used for this mirror:** `rmems-operation-prometheus-wiki-v1.md` (downloaded from Cubic; home page [page-home](https://www.cubic.dev/wiki/rmems/operation-prometheus?page=page-home))
-- **Package source of truth:** https://github.com/rmems/operation-prometheus @ `50ae733`
-- **Mirror date:** 2026-08-02
+- **Original mirror by:** Grok Build: Grok 4.5 (high) — Cubic AI Wiki export `rmems-operation-prometheus-wiki-v1.md` (2026-09-16)
+- **Refreshed by:** KAI (2026-09-16) — new pages for the v0.7 pipeline (Trajectory v1, Event Collector, Eligibility Ledger, Corpus Shard Merge); stats/version/tip updated
+- **Package source of truth:** https://github.com/rmems/operation-prometheus @ `ecf551e`
 
 ## Start Here
 
@@ -31,6 +29,10 @@ Software-engineering trajectory forge: extract high-signal artifacts from public
 | [Project Status & Roadmap](Project-Status-and-Roadmap) | |
 | [Agent Guidelines](Agent-Guidelines) | |
 | [Architecture Overview](Architecture-Overview) | |
+| [Trajectory v1 Schema](Trajectory-v1-Schema) | **New (2026-09):** event-sourced v1 + evidence anchors |
+| [Event Collector](Event-Collector) | **New (2026-09):** inventory-driven resumable collection |
+| [Eligibility Ledger](Eligibility-Ledger) | **New (2026-09):** exhaustive v0.7 eligibility ledger |
+| [Corpus Shard Merge](Corpus-Shard-Merge) | **New (2026-09):** deterministic global corpus manifest |
 | [Trajectory Extraction Pipeline](Trajectory-Extraction-Pipeline) | |
 | [GitHub PR Collector](GitHub-PR-Collector) | |
 | [Trajectory JSONL Builder](Trajectory-JSONL-Builder) | |
@@ -44,6 +46,10 @@ Software-engineering trajectory forge: extract high-signal artifacts from public
 - [Project Status & Roadmap](Project-Status-and-Roadmap)
 - [Agent Guidelines](Agent-Guidelines)
 - [Architecture Overview](Architecture-Overview)
+- [Trajectory v1 Schema](Trajectory-v1-Schema)
+- [Event Collector](Event-Collector)
+- [Eligibility Ledger](Eligibility-Ledger)
+- [Corpus Shard Merge](Corpus-Shard-Merge)
 - [Trajectory Extraction Pipeline](Trajectory-Extraction-Pipeline)
 - [GitHub PR Collector](GitHub-PR-Collector)
 - [Trajectory JSONL Builder](Trajectory-JSONL-Builder)
@@ -74,15 +80,15 @@ Issue → Implementation → Review → Fix → Validation → Merge
 
 ## Sources
 
-- Package: https://github.com/rmems/operation-prometheus @ `50ae733`
+- Package: https://github.com/rmems/operation-prometheus @ `ecf551e`
 - Cubic AI Wiki: https://www.cubic.dev/wiki/rmems/operation-prometheus
 - Local dump: `rmems-operation-prometheus-wiki-v1.md` (Cubic export)
 - Mirrored by: Grok Build: Grok 4.5 (high)
-- Mirror date: 2026-08-02
+- Mirror date: 2026-09-16
 
 
 ---
 
-*Last updated: 2026-08-02*
+*Last updated: 2026-09-16*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/operation-prometheus) · local export `rmems-operation-prometheus-wiki-v1.md` · package tip `50ae733` (main @ 0.1.0)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/operation-prometheus) · local export `rmems-operation-prometheus-wiki-v1.md` · package tip `ecf551e` (main @ 0.1.0)*

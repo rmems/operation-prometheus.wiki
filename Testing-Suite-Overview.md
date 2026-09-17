@@ -1,4 +1,4 @@
-<!-- Cubic wiki source=rmems/operation-prometheus export=rmems-operation-prometheus-wiki-v1.md page=page-home+siblings mirrored_by=Grok Build: Grok 4.5 (high) date=2026-08-02 -->
+<!-- Cubic wiki source=rmems/operation-prometheus export=rmems-operation-prometheus-wiki-v1.md page=page-home+siblings mirrored_by=Grok Build: Grok 4.5 (high) date=2026-09-16 -->
 
 # Testing Suite Overview
 
@@ -92,7 +92,19 @@ Sources: [scripts/lib/normalize.py:293-345](https://github.com/rmems/operation-p
 | "0 tests failed" | `zero_failures` regex | `pass` |
 Sources: [scripts/lib/normalize.py:348-420](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/scripts/lib/normalize.py#L348-L420), [tests/test_collect_and_normalize.py:126-135, 471-488](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/tests/test_collect_and_normalize.py#L126-L135)
 
+## v1 pipeline tests (new)
+
+The v0.7 pipeline added dedicated test coverage alongside the v0 tests:
+
+| File / fixture | Covers |
+|----------------|--------|
+| `tests/test_eligibility_artifacts.py` + `tests/eligibility_fixtures.py` | Eligibility ledger build: determinism, strict baseline, fail-closed snapshot rules |
+| `tests/fixtures/v1/` (`empty_research_payload.jsonl`, `missing_snapshot.jsonl`, `research_no_disposition.jsonl`) | v1 evidence-anchor enforcement: events without evidence references or git OIDs fail validation |
+| `tests/corpus_shard_fixtures.py` | Corpus shard merge: byte-identical deterministic merges, shard/global manifest digests |
+| `tests/test_build_manifest.py`, `tests/test_build_status.py`, `tests/test_card_overrides.py` | Manifest building, STATUS.md regeneration, dataset-card overrides |
+
 ## Execution Procedures
+
 Developers are instructed to run the testing suite before every commit to ensure schema compliance and data hygiene.
 
 ```bash
@@ -128,6 +140,6 @@ The following files were used as context for generating this wiki page:
 
 ---
 
-*Last updated: 2026-08-02*
+*Last updated: 2026-09-16*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/operation-prometheus) · local export `rmems-operation-prometheus-wiki-v1.md` · package tip `50ae733` (main @ 0.1.0)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/operation-prometheus) · local export `rmems-operation-prometheus-wiki-v1.md` · package tip `ecf551e` (main @ 0.1.0)*

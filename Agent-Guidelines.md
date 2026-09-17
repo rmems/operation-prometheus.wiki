@@ -1,4 +1,4 @@
-<!-- Cubic wiki source=rmems/operation-prometheus export=rmems-operation-prometheus-wiki-v1.md page=page-home+siblings mirrored_by=Grok Build: Grok 4.5 (high) date=2026-08-02 -->
+<!-- Cubic wiki source=rmems/operation-prometheus export=rmems-operation-prometheus-wiki-v1.md page=page-home+siblings mirrored_by=Grok Build: Grok 4.5 (high) date=2026-09-16 -->
 
 # Agent Guidelines
 
@@ -94,6 +94,17 @@ python scripts/validate_jsonl.py --strict-policy datasets/jsonl/*.jsonl
 ```
 Sources: [AGENTS.md:28-35](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/AGENTS.md#L28-L35), [STATUS.md:65-69](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/STATUS.md#L65-L69)
 
+## Extracts stay in their own lane
+
+Extract PRs run in parallel, so an extract must touch **only its own files** — the one exception is a PR also labeled `pipeline` or `schema`, which may edit shared files because that is its job. The `shared-files-guard` CI job enforces this: a data-labeled PR that edits any file on its denylist is rejected unless it carries one of those exempt labels.
+
+| Instead of editing… | Do this |
+|---------------------|---------|
+| `STATUS.md` | Nothing — generated from `datasets/manifests/`; do not commit it (the guard rejects that); CI refreshes it on `main` after your extract merges |
+| `scripts/lib/normalize.py` override dicts | Put `domain_by_pr` / `task_type_by_pr` / `linked_issues_by_pr` on your dataset card |
+| `scripts/lib/bots.py` / `scripts/lib/quality.py` | Nothing — bot stripping and quality scoring are pipeline code; label the PR `pipeline` if they genuinely need to change |
+| `tests/test_collect_and_normalize.py` | Add `tests/test_overrides_<repo>.py` |
+
 ## Dataset Structure Guidelines
 
 Agents must organize trajectories according to the established directory layout to keep the repository inspectable:
@@ -138,6 +149,6 @@ The following files were used as context for generating this wiki page:
 
 ---
 
-*Last updated: 2026-08-02*
+*Last updated: 2026-09-16*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/operation-prometheus) · local export `rmems-operation-prometheus-wiki-v1.md` · package tip `50ae733` (main @ 0.1.0)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/operation-prometheus) · local export `rmems-operation-prometheus-wiki-v1.md` · package tip `ecf551e` (main @ 0.1.0)*

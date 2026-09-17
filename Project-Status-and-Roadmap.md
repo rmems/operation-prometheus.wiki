@@ -1,4 +1,4 @@
-<!-- Cubic wiki source=rmems/operation-prometheus export=rmems-operation-prometheus-wiki-v1.md page=page-home+siblings mirrored_by=Grok Build: Grok 4.5 (high) date=2026-08-02 -->
+<!-- Cubic wiki source=rmems/operation-prometheus export=rmems-operation-prometheus-wiki-v1.md page=page-home+siblings mirrored_by=Grok Build: Grok 4.5 (high) date=2026-09-16 -->
 
 # Project Status & Roadmap
 
@@ -10,19 +10,46 @@ Sources: [README.md:12-20](https://github.com/rmems/operation-prometheus/blob/60
 
 ## Project Accomplishments
 
-As of the latest sprint (2026-08-02), the project has established a functional data extraction and normalization pipeline. Key technical achievements include the implementation of a read-only GitHub collector and a normalizer capable of generating schema-valid JSONL files. These files incorporate quality scoring, bot filtering, and secret redaction to ensure high-signal data for model training.
-Sources: [STATUS.md:6-14](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/STATUS.md#L6-L14)
+As of the 2026-09-16 refresh (main @ `ecf551e`), the project has moved well past the v0 extract line:
+
+- **Trajectory v1** — lossless event-sourced schema with a provenance envelope (GH#59); every event requires an auditable evidence anchor (GH#70).
+- **Inventory-driven resumable event collector** (GH#72) — collects the v0.7 exhaustive corpus from the frozen eligibility ledger with per-PR shards, SHA-256 resume documents, and v1 emit.
+- **Exhaustive eligibility & quality ledger** (GH#64) — every public PR under `rmems` and `Limen-Neural` classified offline from an immutable source snapshot; fail-closed on partial data.
+- **Deterministic corpus shard merge** (GH#73) — three non-overlapping shards merged byte-identically into one global manifest.
+- **Fleet inventory rewritten** from a live 2026-08 scan (GH#41); per-repo docs split one file per source repo for parallel extracts (GH#37).
+- **Licensing** — Apache-2.0 `LICENSE` + source-license `NOTICE` added (GH#62).
+- **CI** — Qodana free Python Community kept; expired Ultimate Plus removed (GH#69). Qodana CI checks (GH#63).
+- Collector/library version bumped to **0.6.0**.
 
 ### Current Extraction Statistics
-The project has successfully extracted trajectories from several key source repositories to populate initial datasets.
 
-| Dataset Name | Source Repository | PRs Extracted | Status |
-|--------------|-------------------|---------------|--------|
-| corinth-canal-v0 | rmems/corinth-canal | 6 | Merged |
-| limen-axon-encoder-v0 | Limen-Neural/axon-encoder | 3 | Extracted |
-| grok-ozempic-v0 | rmems/grok-ozempic | 7 | Extracted |
+21 datasets · 97 trajectories (per STATUS.md, regenerated 2026-09-04):
 
-Sources: [STATUS.md:11-17](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/STATUS.md#L11-L17), [README.md:43-51](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/README.md#L43-L51)
+| Dataset | Source repo | Records | Extracted |
+|---------|-------------|---------|-----------|
+| `corinth-canal-v0` | rmems/corinth-canal | 12 | 2026-08-16 |
+| `grok-ozempic-v0` | rmems/grok-ozempic | 8 | 2026-08-16 |
+| `limen-axon-encoder-v0` | Limen-Neural/axon-encoder | 3 | 2026-08-16 |
+| `myelin-accelerator-v0` | rmems/myelin-accelerator | 5 | 2026-08-16 |
+| `grok-ozempic-v1` | rmems/grok-ozempic | 5 | 2026-08-18 |
+| `theseus-quarry-v0` | rmems/Theseus-Quarry | 5 | 2026-08-19 |
+| `brainstem-daemon-v0` | Limen-Neural/brainstem-daemon | 4 | 2026-08-20 |
+| `engram-parser-v0` | rmems/engram-parser | 1 | 2026-08-20 |
+| `kinetic-signals-v0` | rmems/kinetic-signals | 5 | 2026-08-20 |
+| `neuromod-v0` | Limen-Neural/neuromod | 5 | 2026-08-20 |
+| `spike-viz-v0` | rmems/spike-viz | 3 | 2026-08-20 |
+| `spikestream-jl-v0` | rmems/SpikeStream.jl | 4 | 2026-08-20 |
+| `thalamic-relay-v0` | rmems/thalamic-relay | 3 | 2026-08-20 |
+| `worktrees-hives-v0` | rmems/worktrees-hives | 5 | 2026-08-20 |
+| `xai-dissect-v0` | rmems/xai-dissect | 4 | 2026-08-20 |
+| `agoge-forger-v0` | rmems/agoge-forger | 4 | 2026-09-04 |
+| `limbic-critic-v0` | rmems/limbic-critic | 4 | 2026-09-04 |
+| `liquidcortex-jl-v0` | rmems/LiquidCortex.jl | 3 | 2026-09-04 |
+| `nir-rs-v0` | Limen-Neural/nir-rs | 4 | 2026-09-04 |
+| `silicon-hdl-v0` | rmems/silicon-hdl | 5 | 2026-09-04 |
+| `synaptic-mesh-v0` | Limen-Neural/synaptic-mesh | 5 | 2026-09-04 |
+
+All use the `pr_trajectory_v0` schema. STATUS.md is generated from `datasets/manifests/` — do not edit it by hand; CI refreshes it on `main`.
 
 ## Current System Architecture
 
@@ -70,7 +97,7 @@ Sources: [AGENTS.md:7-9](https://github.com/rmems/operation-prometheus/blob/60ba
 The roadmap is divided into addressing current gaps in the data pipeline and expanding the scope of extracted data.
 
 ### Technical Gaps
-*   **Schema Limitations:** Schema v0 currently lacks a `feature` enum value for `training_use`, which is currently mapped to `other`.
+*   **Schema Limitations (resolved):** `feature` was added to the `training_use` enum in schema v0.1 (GH#39); feature-bucket records labeled before then carried `other`.
 *   **Infrastructure:** Documentation for sibling data roots (e.g., `PROMETHEUS_DATA_ROOT`) to handle large patches is pending.
 *   **Data Volume:** Large patches are currently truncated at approximately 96 KiB to maintain repository inspectability.
 *   **Noise Reduction:** High levels of bot noise remain in some PR threads (specifically Limen PRs).
@@ -99,7 +126,7 @@ Sources: [AGENTS.md:11-20](https://github.com/rmems/operation-prometheus/blob/60
 
 ## Summary
 
-Project Operation Prometheus has established a robust baseline for engineering trajectory extraction, successfully processing high-signal PRs from the `corinth-canal`, `limen-axon-encoder`, and `grok-ozempic` projects. The immediate roadmap focuses on refining the normalization logic (deduplication and schema updates) and expanding the dataset variety to support more complex SFT training tasks for coding agents.
+As of the 2026-09-16 refresh, Project Operation Prometheus runs two dataset lines: the **v0 extract line** (21 PR-trajectory datasets, 97 trajectories, `pr_trajectory_v0` schema) and the **v0.7 exhaustive corpus** pipeline — eligibility ledger → inventory-driven event collection → deterministic shard merge → global manifest, emitting the event-sourced **Trajectory v1** format with per-event evidence anchors. The immediate roadmap focuses on completing the v0.7 corpus extraction and expanding dataset variety for SFT training of coding agents.
 Sources: [STATUS.md:6-40](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/STATUS.md#L6-L40), [README.md:1-5](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/README.md#L1-L5)
 
 ### Agent Guidelines
@@ -119,6 +146,6 @@ The following files were used as context for generating this wiki page:
 
 ---
 
-*Last updated: 2026-08-02*
+*Last updated: 2026-09-16*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/operation-prometheus) · local export `rmems-operation-prometheus-wiki-v1.md` · package tip `50ae733` (main @ 0.1.0)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/operation-prometheus) · local export `rmems-operation-prometheus-wiki-v1.md` · package tip `ecf551e` (main @ 0.1.0)*

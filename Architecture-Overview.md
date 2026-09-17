@@ -1,4 +1,4 @@
-<!-- Cubic wiki source=rmems/operation-prometheus export=rmems-operation-prometheus-wiki-v1.md page=page-home+siblings mirrored_by=Grok Build: Grok 4.5 (high) date=2026-08-02 -->
+<!-- Cubic wiki source=rmems/operation-prometheus export=rmems-operation-prometheus-wiki-v1.md page=page-home+siblings mirrored_by=Grok Build: Grok 4.5 (high) date=2026-09-16 -->
 
 # Architecture Overview
 
@@ -43,6 +43,20 @@ flowchart TD
     Normalizer -- "Write Trajectory" --> JSONL
 ```
 The diagram above illustrates the data flow from external GitHub sources through the local transformation scripts to the final curated dataset output. Sources: [README.md:65-85](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/README.md#L65-L85), [scripts/lib/normalize.py](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/scripts/lib/normalize.py), [scripts/lib/github_client.py](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/scripts/lib/github_client.py)
+
+## v0.7 corpus line (new, 2026-09)
+
+Alongside the v0 extract line above, the v0.7 exhaustive corpus runs a second pipeline:
+
+```text
+Source inventory (collect_source_inventory.py, read-only, frozen snapshot)
+  → Eligibility ledger (build_eligibility_ledger.py, offline, fail-closed)
+  → Event collector (collect_pr_records.py --inventory, resumable per-PR shards)
+  → Corpus shard merge (merge_corpus_shards.py, deterministic → global manifest)
+  → Trajectory v1 records (event-sourced, per-event evidence anchors)
+```
+
+Bulk data lives under `$PROMETHEUS_DATA_ROOT` outside the repo; only thin inventory records, manifests, and content hashes are committed. Details: [Eligibility Ledger](Eligibility-Ledger), [Event Collector](Event-Collector), [Corpus Shard Merge](Corpus-Shard-Merge), [Trajectory v1 Schema](Trajectory-v1-Schema).
 
 ## Component Deep Dive
 
@@ -126,6 +140,6 @@ The following files were used as context for generating this wiki page:
 
 ---
 
-*Last updated: 2026-08-02*
+*Last updated: 2026-09-16*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/operation-prometheus) · local export `rmems-operation-prometheus-wiki-v1.md` · package tip `50ae733` (main @ 0.1.0)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/operation-prometheus) · local export `rmems-operation-prometheus-wiki-v1.md` · package tip `ecf551e` (main @ 0.1.0)*

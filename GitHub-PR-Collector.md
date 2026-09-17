@@ -1,4 +1,4 @@
-<!-- Cubic wiki source=rmems/operation-prometheus export=rmems-operation-prometheus-wiki-v1.md page=page-home+siblings mirrored_by=Grok Build: Grok 4.5 (high) date=2026-08-02 -->
+<!-- Cubic wiki source=rmems/operation-prometheus export=rmems-operation-prometheus-wiki-v1.md page=page-home+siblings mirrored_by=Grok Build: Grok 4.5 (high) date=2026-09-16 -->
 
 # GitHub PR Collector
 
@@ -97,6 +97,10 @@ To keep the main JSON record manageable, unified diffs exceeding a specific thre
 
 Sources: [scripts/lib/raw_record.py:284-297](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/scripts/lib/raw_record.py#L284-L297)
 
+## Inventory-driven mode (v0.7)
+
+Since GH#72, `collect_pr_records.py` also runs in **inventory-driven batch mode** for the v0.7 exhaustive corpus: `--inventory` points at the frozen [Eligibility Ledger](Eligibility-Ledger) (a `candidates.jsonl` or ledger directory), `--states` selects candidate states, and `--snapshots` enables content-addressed snapshots. Work items are sorted by `(repo, pr_number, item_id)` for a deterministic collection order; per-PR shards with SHA-256 resume documents make the run resumable and idempotent. This mode emits [Trajectory v1](Trajectory-v1-Schema) records. Full detail: [Event Collector](Event-Collector).
+
 ## Conclusion
 The GitHub PR Collector provides the foundational data layer for Operation Prometheus. By transforming unstructured GitHub interactions into structured, sanitized, and high-signal raw records, it enables the subsequent normalization and creation of trajectories suitable for advanced machine learning tasks.
 
@@ -117,6 +121,6 @@ The following files were used as context for generating this wiki page:
 
 ---
 
-*Last updated: 2026-08-02*
+*Last updated: 2026-09-16*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/operation-prometheus) · local export `rmems-operation-prometheus-wiki-v1.md` · package tip `50ae733` (main @ 0.1.0)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/operation-prometheus) · local export `rmems-operation-prometheus-wiki-v1.md` · package tip `ecf551e` (main @ 0.1.0)*

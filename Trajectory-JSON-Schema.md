@@ -1,4 +1,4 @@
-<!-- Cubic wiki source=rmems/operation-prometheus export=rmems-operation-prometheus-wiki-v1.md page=page-home+siblings mirrored_by=Grok Build: Grok 4.5 (high) date=2026-08-02 -->
+<!-- Cubic wiki source=rmems/operation-prometheus export=rmems-operation-prometheus-wiki-v1.md page=page-home+siblings mirrored_by=Grok Build: Grok 4.5 (high) date=2026-09-16 -->
 
 # Trajectory JSON Schema
 
@@ -7,6 +7,10 @@ Sources: [README.md:3-8](https://github.com/rmems/operation-prometheus/blob/60ba
 
 The schema captures the lifecycle of a software change, following a "Prime Directive" of preserving the trajectory: `issue/review signal -> code state -> patch/fix -> validation -> outcome`. This structured data allows for specialized training tasks, including repair, autocomplete, and review-to-patch conversion.
 Sources: [README.md:12-20](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/README.md#L12-L20), [AGENTS.md:7-9](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/AGENTS.md#L7-L9)
+
+## Trajectory v1 (forward format)
+
+**New:** [Trajectory v1 Schema](Trajectory-v1-Schema) (GH#59) is the lossless, event-sourced trajectory format with a provenance envelope — an append-only event log where every event carries an auditable evidence anchor (non-empty `evidence_references` or a hex git OID in `code_state`, enforced since GH#70). v1 is what the inventory-driven [Event Collector](Event-Collector) emits. This page documents the v0 line (`pr_trajectory_v0`) used by the 21 extracted datasets.
 
 ## Core Data Structure
 
@@ -176,6 +180,6 @@ The following files were used as context for generating this wiki page:
 
 ---
 
-*Last updated: 2026-08-02*
+*Last updated: 2026-09-16*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/operation-prometheus) · local export `rmems-operation-prometheus-wiki-v1.md` · package tip `50ae733` (main @ 0.1.0)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/operation-prometheus) · local export `rmems-operation-prometheus-wiki-v1.md` · package tip `ecf551e` (main @ 0.1.0)*

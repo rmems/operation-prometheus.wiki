@@ -1,4 +1,4 @@
-<!-- Cubic wiki source=rmems/operation-prometheus export=rmems-operation-prometheus-wiki-v1.md page=page-home+siblings mirrored_by=Grok Build: Grok 4.5 (high) date=2026-08-02 -->
+<!-- Cubic wiki source=rmems/operation-prometheus export=rmems-operation-prometheus-wiki-v1.md page=page-home+siblings mirrored_by=Grok Build: Grok 4.5 (high) date=2026-09-16 -->
 
 # Data Policy & Hygiene
 
@@ -14,6 +14,7 @@ Operation Prometheus maintains a strict distinction between temporary raw data a
 *   **Raw Data:** Large exports from GitHub are stored in `datasets/raw/`, which is gitignored and intended for local, temporary use.
 *   **Curated Data:** Only small example files, schema samples, and metadata "cards" are committed to the repository in `datasets/jsonl/` and `datasets/cards/`.
 *   **Excluded Material:** Model weights, large binary artifacts, and raw closed-model chat logs are strictly prohibited from the repository.
+*   **Sibling data root:** Since GH#22, bulk collection output lives **outside the repository** under `$PROMETHEUS_DATA_ROOT` (e.g. `$PROMETHEUS_DATA_ROOT/raw/<owner_repo>/`, inventory snapshots, collector resume state). The collector refuses to choose an in-repository default path — the variable must be set. Only thin inventory records, duplicate reports, baseline evidence, manifests, and content hashes are committed.
 
 Sources: [datasets/README.md:5-15](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/datasets/README.md#L5-L15), [AGENTS.md:18-24](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/AGENTS.md#L18-L24)
 
@@ -128,6 +129,10 @@ All hygienic data must conform to the `pr_trajectory_v0` schema. This ensures th
 
 Sources: [schemas/pr_trajectory.schema.json:15-150](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/schemas/pr_trajectory.schema.json#L15-L150), [datasets/examples/trajectory-v0-example.json](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/datasets/examples/trajectory-v0-example.json)
 
+## Licensing
+
+The repository is licensed under **Apache-2.0** (`LICENSE`, added GH#62); `NOTICE` carries source-license attribution. Trajectory records carry their own `license` field (required in [Trajectory v1](Trajectory-v1-Schema)) so dataset consumers can filter by source license.
+
 ## Summary
 
 Data Policy & Hygiene in Operation Prometheus is an automated, multi-layered process designed to extract pure engineering signals from the noise of public GitHub activity. By combining strict repository rules, allowlisted bot detection, comprehensive secret redaction, and rigorous schema validation, the project provides a safe and high-signal corpus for research into software engineering trajectories. The use of metadata cards and manifests ensures that even as the datasets scale, the core repository remains inspectable and clean.
@@ -153,6 +158,6 @@ The following files were used as context for generating this wiki page:
 
 ---
 
-*Last updated: 2026-08-02*
+*Last updated: 2026-09-16*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/operation-prometheus) · local export `rmems-operation-prometheus-wiki-v1.md` · package tip `50ae733` (main @ 0.1.0)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/operation-prometheus) · local export `rmems-operation-prometheus-wiki-v1.md` · package tip `ecf551e` (main @ 0.1.0)*

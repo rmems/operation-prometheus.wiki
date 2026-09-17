@@ -7,6 +7,10 @@
 - [Project Status & Roadmap](Project-Status-and-Roadmap)
 - [Agent Guidelines](Agent-Guidelines)
 - [Architecture Overview](Architecture-Overview)
+- [Trajectory v1 Schema](Trajectory-v1-Schema)
+- [Event Collector](Event-Collector)
+- [Eligibility Ledger](Eligibility-Ledger)
+- [Corpus Shard Merge](Corpus-Shard-Merge)
 - [Trajectory Extraction Pipeline](Trajectory-Extraction-Pipeline)
 - [GitHub PR Collector](GitHub-PR-Collector)
 - [Trajectory JSONL Builder](Trajectory-JSONL-Builder)
@@ -30,8 +34,6 @@
 - [Testing Security & Hygiene](Testing-Security-and-Hygiene)
 
 ---
-*Cubic AI Wiki*
-*Grok Build: Grok 4.5 (high)*
-*tip `50ae733`*
-*export `rmems-operation-prometheus-wiki-v1.md`*
-*2026-08-02*
+*Cubic AI Wiki mirror · refreshed by KAI*
+*tip `ecf551e`*
+*2026-09-16*

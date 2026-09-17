@@ -1,4 +1,4 @@
-<!-- Cubic wiki source=rmems/operation-prometheus export=rmems-operation-prometheus-wiki-v1.md page=page-home+siblings mirrored_by=Grok Build: Grok 4.5 (high) date=2026-08-02 -->
+<!-- Cubic wiki source=rmems/operation-prometheus export=rmems-operation-prometheus-wiki-v1.md page=page-home+siblings mirrored_by=Grok Build: Grok 4.5 (high) date=2026-09-16 -->
 
 # Dataset Cards & Manifests
 
@@ -83,6 +83,18 @@ A manifest contains a `records` array where each entry summarizes a single traje
 ```
 Sources: [datasets/manifests/corinth-canal-v0.manifest.json:25-36](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/datasets/manifests/corinth-canal-v0.manifest.json#L25-L36)
 
+### Corpus manifests (v0.7 line)
+
+The v0.7 corpus uses a separate manifest family, distinct from per-dataset v0 manifests:
+
+| Schema | Role |
+|--------|------|
+| `schemas/corpus_shard_manifest.schema.json` | Per-shard manifest: shard number, assignment rule, inventory revision, schema versions, sorted repository IDs, conserved counts, record-file digest, self-digest (`manifest_sha256`) |
+| `schemas/corpus_shard_record.schema.json` | Thin per-record envelope (materialized trajectory reference, or explicit quarantine/exclusion/watchlist outcome with reason codes) |
+| `schemas/corpus_global_manifest.schema.json` | Single global manifest covering all three shards (per-shard digests, global record digest) |
+
+Produced by `scripts/merge_corpus_shards.py`; see [Corpus Shard Merge](Corpus-Shard-Merge).
+
 ### Quality and Validation
 Both manifests and cards track the status of extraction. The `quality_score` (ranging from 0 to 1) is a heuristic or human-assigned value that denotes the signal-to-noise ratio of the trajectory, primarily influenced by the presence of review signals and validation evidence.
 Sources: [datasets/manifests/corinth-canal-v0.manifest.json:29](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/datasets/manifests/corinth-canal-v0.manifest.json#L29), [datasets/cards/limen-axon-encoder-trajectories-v0.md:20-24](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/datasets/cards/limen-axon-encoder-trajectories-v0.md#L20-L24)
@@ -107,6 +119,6 @@ The following files were used as context for generating this wiki page:
 
 ---
 
-*Last updated: 2026-08-02*
+*Last updated: 2026-09-16*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/operation-prometheus) · local export `rmems-operation-prometheus-wiki-v1.md` · package tip `50ae733` (main @ 0.1.0)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/operation-prometheus) · local export `rmems-operation-prometheus-wiki-v1.md` · package tip `ecf551e` (main @ 0.1.0)*

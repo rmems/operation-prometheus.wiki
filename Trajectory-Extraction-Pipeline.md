@@ -1,4 +1,4 @@
-<!-- Cubic wiki source=rmems/operation-prometheus export=rmems-operation-prometheus-wiki-v1.md page=page-home+siblings mirrored_by=Grok Build: Grok 4.5 (high) date=2026-08-02 -->
+<!-- Cubic wiki source=rmems/operation-prometheus export=rmems-operation-prometheus-wiki-v1.md page=page-home+siblings mirrored_by=Grok Build: Grok 4.5 (high) date=2026-09-16 -->
 
 # Trajectory Extraction Pipeline
 
@@ -83,6 +83,24 @@ The final phase uses `scripts/validate_jsonl.py` to ensure dataset integrity. It
 
 Sources: [scripts/validate_jsonl.py:58-95](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/scripts/validate_jsonl.py#L58-L95)
 
+### Phase 4: Inventory-driven event collection (v0.7 line)
+
+For the v0.7 exhaustive corpus, collection is driven by the frozen [Eligibility Ledger](Eligibility-Ledger) rather than hand-picked PR lists (GH#72):
+
+```bash
+python scripts/collect_pr_records.py \
+  --inventory datasets/inventory/v0.7 \
+  --states quarantined,included_positive,included_negative,watchlist_open \
+  --snapshots \
+  --continue-on-error
+```
+
+Each PR becomes one content-addressed shard (atomic write + SHA-256 in the resume document); interruptions leave items `in_progress`/`failed` for retry. Raw output lives under `$PROMETHEUS_DATA_ROOT` outside the repo. This mode emits the event-sourced [Trajectory v1](Trajectory-v1-Schema) format with per-event evidence anchors. See [Event Collector](Event-Collector).
+
+### Phase 5: Deterministic corpus shard merge
+
+The three v0.7 shards (assigned by `sha256(repository_node_id) % 3`) are merged byte-identically into one global manifest via `scripts/merge_corpus_shards.py` (GH#73) — no recollection, no relabeling. See [Corpus Shard Merge](Corpus-Shard-Merge).
+
 ## Data Structures and Schema
 
 The pipeline produces records that follow the PR Trajectory v0 schema. This schema is designed to provide all necessary signals for supervised fine-tuning (SFT) and process-supervision.
@@ -164,6 +182,6 @@ The following files were used as context for generating this wiki page:
 
 ---
 
-*Last updated: 2026-08-02*
+*Last updated: 2026-09-16*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/operation-prometheus) · local export `rmems-operation-prometheus-wiki-v1.md` · package tip `50ae733` (main @ 0.1.0)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/operation-prometheus) · local export `rmems-operation-prometheus-wiki-v1.md` · package tip `ecf551e` (main @ 0.1.0)*
