@@ -1,5 +1,7 @@
 # operation-prometheus
 
+[![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/operation-prometheus?branch=main)
+
 Software-engineering trajectory forge: extract high-signal artifacts from public repositories into structured datasets for coding assistants, research agents, and neuromorphic experiments.
 
 *Wiki refreshed: **2026-09-16** (KAI; original 2026-08-02 mirror via Cubic AI Wiki export)*
