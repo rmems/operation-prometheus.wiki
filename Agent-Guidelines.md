@@ -91,7 +91,16 @@ pytest -q
 
 ## Schema Validation (Strict)
 python scripts/validate_jsonl.py --strict-policy datasets/jsonl/*.jsonl
+
+## Offline contracts
+python scripts/trajectory_contract.py
+python scripts/local_agent_contract.py
+
+## Before admitting a local model provider (fail-closed, frozen evidence only)
+# python scripts/verify_local_model_admission.py --admissions ... --rights ... \
+#   --probe tests/fixtures/local_model_admission/ollama_probe.json --out report.json
 ```
+PR CI also runs `trajectory-contract`, `local-agent-contract`, and `consumer-contract`; all are CPU-only and offline. See [CI Contracts and Consumers](CI-Contracts-and-Consumers).
 Sources: [AGENTS.md:28-35](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/AGENTS.md#L28-L35), [STATUS.md:65-69](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/STATUS.md#L65-L69)
 
 ## Extracts stay in their own lane
@@ -149,6 +158,6 @@ The following files were used as context for generating this wiki page:
 
 ---
 
-*Last updated: September 17, 2026*
-*Updated by: KAI (wiki refresh)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/operation-prometheus) · local export `rmems-operation-prometheus-wiki-v1.md` · package tip `ecf551e` (main @ 0.6.0)*
+*Last updated: 2026-10-15*
+*Updated by: Wiki Keeper (Grok Bot), written from the code*
+*Sources: package tip `58ffcb3` (main @ 0.6.0). Earlier page body from the Cubic AI Wiki mirror (2026-08-02) and KAI refresh (2026-09-16 @ `ecf551e`); re-checked against the code where it changed.*

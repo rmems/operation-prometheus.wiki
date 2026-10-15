@@ -2,17 +2,17 @@
 
 **operation-prometheus** is a software-engineering trajectory forge: extract high-signal PR/review trajectories from public repos into structured training datasets.
 
-*Wiki mirror date: **2026-09-16***
+*Refreshed from the code: **2026-10-15** (Wiki Keeper (Grok Bot))*
 
 | | |
 |--|--|
 | **Repo** | https://github.com/rmems/operation-prometheus |
-| **Package tip** | `ecf551e` (v0.6.0) |
+| **Package tip** | `58ffcb3` (v0.6.0) |
 | **Extracts** | 21 datasets · 97 trajectories |
 | **Cubic AI Wiki** | [https://www.cubic.dev/wiki/rmems/operation-prometheus](https://www.cubic.dev/wiki/rmems/operation-prometheus) |
 | **Local export** | `rmems-operation-prometheus-wiki-v1.md` (downloaded from Cubic) |
 | **Mirror date** | 2026-08-02 |
-| **Refreshed by** | KAI (2026-09-16; original mirror Grok Build: Grok 4.5) |
+| **Refreshed by** | Wiki Keeper (Grok Bot) (2026-10-15); KAI (2026-09-16); original mirror Grok Build: Grok 4.5 |
 
 ## Start here
 
@@ -25,6 +25,10 @@
 - [Event Collector](Event-Collector)
 - [Eligibility Ledger](Eligibility-Ledger)
 - [Corpus Shard Merge](Corpus-Shard-Merge)
+- [Local Model Admission](Local-Model-Admission)
+- [Hermes Local-Agent Ingestion](Hermes-Local-Agent-Ingestion)
+- [CI Contracts and Consumers](CI-Contracts-and-Consumers)
+- [Hugging Face Export](Hugging-Face-Export)
 - [Trajectory Extraction Pipeline](Trajectory-Extraction-Pipeline)
 - [GitHub PR Collector](GitHub-PR-Collector)
 - [Trajectory JSONL Builder](Trajectory-JSONL-Builder)
@@ -37,6 +41,6 @@ Focus on engineering trajectories (Issue → Implementation → Review → Fix �
 
 ---
 
-*Last updated: September 17, 2026*
-*Updated by: KAI (wiki refresh)*
-*Sources: Cubic AI Wiki · local export `rmems-operation-prometheus-wiki-v1.md` · package tip `ecf551e` (main @ 0.6.0) · refreshed by KAI*
+*Last updated: 2026-10-15*
+*Updated by: Wiki Keeper (Grok Bot), written from the code*
+*Sources: package tip `58ffcb3` (main @ 0.6.0) · earlier: Cubic AI Wiki export, KAI refresh*

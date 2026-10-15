@@ -46,11 +46,16 @@ The validator uses `jsonschema` (Draft 7) to enforce the structure defined in `s
 
 Sources: [schemas/pr_trajectory.schema.json:10-150](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/schemas/pr_trajectory.schema.json#L10-L150), [tests/test_collect_and_normalize.py:75-85](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/tests/test_collect_and_normalize.py#L75-L85)
 
+### Schema selection (current code)
+
+`scripts/validate_jsonl.py` now validates three schema lines per record, chosen by `schema_version`: v1.1 (`1.1`/`v1.1`) → `schemas/trajectory_v1_1.schema.json`; v1 → `schemas/trajectory_v1.schema.json`; anything else → `schemas/pr_trajectory.schema.json` (v0). The table above is the v0 schema. Every line is parsed strictly: duplicate JSON keys and non-finite numbers (`NaN`, `Infinity`, overflowing literals) are reported as invalid JSON, and a file with no non-empty records is an error. Exit code 1 on any error, 2 if `jsonschema` is missing.
+
 ### Strict Policy Hygiene
 When the `--strict-policy` flag is used with `scripts/validate_jsonl.py`, the validator performs additional checks to ensure data hygiene and security:
 *   **Secret Redaction:** Verifies that no sensitive information (GitHub tokens, home paths, or private keys) has leaked into the trajectory.
 *   **Bot Filtering:** Ensures that high-noise automated comments (e.g., from CodeAnt or Macroscope) are stripped, while retaining actionable engineering signals from allowed bots like Gemini or Codex.
 *   **Data Policy Compliance:** Checks against the `docs/data-policy.md` requirements, such as excluding raw chat logs or private material.
+*   **Contract policy (added GH#76):** unique events, no blank licenses, validation evidence for v1 software records, no silent truncation, no false success on v1.1 records (`scripts/lib/ci_policy.py`), private-reference checks (`ci_private_refs.py`), and duplicate trajectory ids within a file (v1/v1.1 records must carry a stable id). v1.1 records containing hidden reasoning are rejected (`hidden reasoning is not allowed in v1.1`).
 
 Sources: [scripts/validate_jsonl.py](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/scripts/validate_jsonl.py), [AGENTS.md:25-35](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/AGENTS.md#L25-L35), [scripts/lib/normalize.py:20-50](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/scripts/lib/normalize.py#L20-L50)
 
@@ -123,6 +128,6 @@ The following files were used as context for generating this wiki page:
 
 ---
 
-*Last updated: September 17, 2026*
-*Updated by: KAI (wiki refresh)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/operation-prometheus) · local export `rmems-operation-prometheus-wiki-v1.md` · package tip `ecf551e` (main @ 0.6.0)*
+*Last updated: 2026-10-15*
+*Updated by: Wiki Keeper (Grok Bot), written from the code*
+*Sources: package tip `58ffcb3` (main @ 0.6.0). Earlier page body from the Cubic AI Wiki mirror (2026-08-02) and KAI refresh (2026-09-16 @ `ecf551e`); re-checked against the code where it changed.*

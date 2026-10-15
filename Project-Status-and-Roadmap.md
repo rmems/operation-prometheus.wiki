@@ -21,6 +21,16 @@ As of the 2026-09-16 refresh (main @ `ecf551e`), the project has moved well past
 - **CI** — Qodana free Python Community kept; expired Ultimate Plus removed (GH#69). Qodana CI checks (GH#63).
 - Collector/library version bumped to **0.6.0**.
 
+### Since the 2026-09-16 refresh (main @ `58ffcb3`, 2026-10-08)
+
+- **v0→v1 migration CLI** (GH#71) — `scripts/migrate_v0_to_v1.py`, lossless with a refusal report.
+- **Hermes local-agent ingestion** (GH#74) — trajectory v1.1 schema and `scripts/normalize_hermes_trajectories.py`.
+- **Local-model admission gate** (GH#75, GH#84; Linear RM-1347) — `scripts/verify_local_model_admission.py`.
+- **CI contracts** (GH#76) — `trajectory-contract`, `local-agent-contract`, `consumer-contract` jobs and the observable-action export.
+- **Hugging Face export** (GH#81, GH#82) — `scripts/export_hf_dataset.py`, `datasets/hf/` (96 deduped records).
+- Tooling: CodeRabbit config (GH#78), Devin blueprint (GH#80), `.agents/setup` (GH#79).
+- Version is still **0.6.0** (`scripts/lib/__init__.py`). STATUS.md was last regenerated 2026-09-04; extract counts are unchanged.
+
 ### Current Extraction Statistics
 
 21 datasets · 97 trajectories (per STATUS.md, regenerated 2026-09-04):
@@ -109,7 +119,7 @@ Sources: [STATUS.md:25-31](https://github.com/rmems/operation-prometheus/blob/60
 2.  **Environment Configuration:** Finalizing the `PROMETHEUS_DATA_ROOT` implementation for full patches.
 3.  **Limen Wave B Extraction:** Expanding extraction to `neuromod` and `SpikeStream` repositories.
 4.  **Schema Evolution:** Updating to Schema v0.1 to explicitly support the `feature` training use bucket.
-5.  **Export Adapters:** Creating adapters to convert JSONL into SFT (Supervised Fine-Tuning) pairs for chat and process-supervision models.
+5.  **Export Adapters:** Creating adapters to convert JSONL into SFT (Supervised Fine-Tuning) pairs for chat and process-supervision models. *(Partly done: v1.1 observable-action `messages` rows for Agoge and the merged Hugging Face export exist; v0/v1 PR extracts are not yet converted to chat rows.)*
 
 Sources: [STATUS.md:33-40](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/STATUS.md#L33-L40)
 
@@ -146,6 +156,6 @@ The following files were used as context for generating this wiki page:
 
 ---
 
-*Last updated: September 17, 2026*
-*Updated by: KAI (wiki refresh)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/operation-prometheus) · local export `rmems-operation-prometheus-wiki-v1.md` · package tip `ecf551e` (main @ 0.6.0)*
+*Last updated: 2026-10-15*
+*Updated by: Wiki Keeper (Grok Bot), written from the code*
+*Sources: package tip `58ffcb3` (main @ 0.6.0). Earlier page body from the Cubic AI Wiki mirror (2026-08-02) and KAI refresh (2026-09-16 @ `ecf551e`); re-checked against the code where it changed.*

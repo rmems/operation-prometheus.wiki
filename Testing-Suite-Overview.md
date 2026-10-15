@@ -103,6 +103,22 @@ The v0.7 pipeline added dedicated test coverage alongside the v0 tests:
 | `tests/corpus_shard_fixtures.py` | Corpus shard merge: byte-identical deterministic merges, shard/global manifest digests |
 | `tests/test_build_manifest.py`, `tests/test_build_status.py`, `tests/test_card_overrides.py` | Manifest building, STATUS.md regeneration, dataset-card overrides |
 
+## Local-agent, migration, and export tests (2026-09/10)
+
+At `58ffcb3` there are 49 `tests/test_*.py` modules (about 520 test functions). New since the last refresh:
+
+| File / fixture | Covers |
+|----------------|--------|
+| `tests/test_migrate_v0_to_v1.py`, `tests/fixtures/migrate/` | Lossless v0→v1 migration, refusals, byte-identical re-runs |
+| `tests/test_hermes_normalize_core.py`, `_edges.py`, `_policy.py`, `tests/hermes_fixtures.py`, `tests/hermes_normalize_test_support.py`, `tests/fixtures/hermes/` | Hermes normalizer: success, interrupted, partial, malformed, truncated, duplicate keys/records, hidden reasoning, secret leaks, `completed=true` with a failing verifier |
+| `tests/test_trajectory_v1_1_schema.py` | v1.1 schema |
+| `tests/test_local_model_admission.py`, `_failclosed.py`, `tests/test_verify_local_model_admission_cli.py`, `tests/fixtures/local_model_admission/` | Admission decisions, fail-closed reasons, CLI exit codes |
+| `tests/test_local_agent_contract.py`, `tests/fixtures/local_agent/` | Offline local-agent contract scenarios |
+| `tests/test_ci_contracts.py`, `tests/fixtures/consumer/` | Trajectory/consumer contract policies, future-event leakage |
+| `tests/test_export_hf_dataset.py` | HF export merge, dedupe, card, check mode |
+
+See [CI Contracts and Consumers](CI-Contracts-and-Consumers) for which jobs run what.
+
 ## Execution Procedures
 
 Developers are instructed to run the testing suite before every commit to ensure schema compliance and data hygiene.
@@ -116,6 +132,10 @@ pytest -q
 
 ## Run trajectory validation against strict policy
 python scripts/validate_jsonl.py --strict-policy datasets/jsonl/*.jsonl
+
+## Offline contracts (also PR CI jobs)
+python scripts/trajectory_contract.py
+python scripts/local_agent_contract.py
 ```
 Sources: [AGENTS.md:27-35](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/AGENTS.md#L27-L35), [STATUS.md:38-42](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/STATUS.md#L38-L42)
 
@@ -140,6 +160,6 @@ The following files were used as context for generating this wiki page:
 
 ---
 
-*Last updated: September 17, 2026*
-*Updated by: KAI (wiki refresh)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/operation-prometheus) · local export `rmems-operation-prometheus-wiki-v1.md` · package tip `ecf551e` (main @ 0.6.0)*
+*Last updated: 2026-10-15*
+*Updated by: Wiki Keeper (Grok Bot), written from the code*
+*Sources: package tip `58ffcb3` (main @ 0.6.0). Earlier page body from the Cubic AI Wiki mirror (2026-08-02) and KAI refresh (2026-09-16 @ `ecf551e`); re-checked against the code where it changed.*

@@ -95,6 +95,10 @@ The v0.7 corpus uses a separate manifest family, distinct from per-dataset v0 ma
 
 Produced by `scripts/merge_corpus_shards.py`; see [Corpus Shard Merge](Corpus-Shard-Merge).
 
+### Hugging Face card and manifest
+
+`scripts/export_hf_dataset.py` writes a merged Hub dataset card (`datasets/hf/README.md`) and `datasets/hf/manifest.json` (record/repo/bucket/language counts, sha256, license table) from all per-repo extracts. See [Hugging Face Export](Hugging-Face-Export).
+
 ### Quality and Validation
 Both manifests and cards track the status of extraction. The `quality_score` (ranging from 0 to 1) is a heuristic or human-assigned value that denotes the signal-to-noise ratio of the trajectory, primarily influenced by the presence of review signals and validation evidence.
 Sources: [datasets/manifests/corinth-canal-v0.manifest.json:29](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/datasets/manifests/corinth-canal-v0.manifest.json#L29), [datasets/cards/limen-axon-encoder-trajectories-v0.md:20-24](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/datasets/cards/limen-axon-encoder-trajectories-v0.md#L20-L24)
@@ -119,6 +123,6 @@ The following files were used as context for generating this wiki page:
 
 ---
 
-*Last updated: September 17, 2026*
-*Updated by: KAI (wiki refresh)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/operation-prometheus) · local export `rmems-operation-prometheus-wiki-v1.md` · package tip `ecf551e` (main @ 0.6.0)*
+*Last updated: 2026-10-15*
+*Updated by: Wiki Keeper (Grok Bot), written from the code*
+*Sources: package tip `58ffcb3` (main @ 0.6.0). Earlier page body from the Cubic AI Wiki mirror (2026-08-02) and KAI refresh (2026-09-16 @ `ecf551e`); re-checked against the code where it changed.*

@@ -11,6 +11,10 @@
 - [Event Collector](Event-Collector)
 - [Eligibility Ledger](Eligibility-Ledger)
 - [Corpus Shard Merge](Corpus-Shard-Merge)
+- [Local Model Admission](Local-Model-Admission)
+- [Hermes Local-Agent Ingestion](Hermes-Local-Agent-Ingestion)
+- [CI Contracts and Consumers](CI-Contracts-and-Consumers)
+- [Hugging Face Export](Hugging-Face-Export)
 - [Trajectory Extraction Pipeline](Trajectory-Extraction-Pipeline)
 - [GitHub PR Collector](GitHub-PR-Collector)
 - [Trajectory JSONL Builder](Trajectory-JSONL-Builder)
@@ -34,6 +38,5 @@
 - [Testing Security & Hygiene](Testing-Security-and-Hygiene)
 
 ---
-*Cubic AI Wiki mirror · refreshed by KAI*
-*tip `ecf551e`*
-*2026-09-16*
+*Wiki Keeper (Grok Bot), 2026-10-15*
+*tip `58ffcb3`*

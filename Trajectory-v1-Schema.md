@@ -57,15 +57,35 @@ Closes the v1 fabrication loophole where an event could validate with empty arti
 
 `scripts/collect_pr_records.py` emits v1 records in inventory-driven mode (`--inventory … --snapshots`); see [Event Collector](Event-Collector). Validation via `scripts/validate_jsonl.py`.
 
+## Migrating v0 extracts (GH#71)
+
+`scripts/migrate_v0_to_v1.py` converts `pr_trajectory_v0` JSONL into v1 envelopes (tool version `migrate-v0-to-v1/0.2.1`, `collection_policy` `migrated-from-pr_trajectory_v0`, import event type `v0_envelope_import`):
+
+```bash
+python scripts/migrate_v0_to_v1.py --out /tmp/corinth-canal-v1.jsonl \
+  [--report /tmp/corinth-canal-v1.report.json] datasets/jsonl/corinth-canal-v0.jsonl
+python scripts/validate_jsonl.py --strict-policy /tmp/corinth-canal-v1.jsonl
+```
+
+- Lossless: raw source values are kept, and each input's path, byte count and SHA-256 plus the tool version are recorded.
+- Records that would need invented evidence (malformed timestamps, missing commit OIDs, missing review signal, unknown events, already-v1 input) are refused/quarantined into the report (default `<out>.migration-report.json`) with `admitted_count` / `refused_count`.
+- The source file is never overwritten (exit 2 if `--out` or `--report` resolves to an input, or if they are the same path). Re-runs are byte-identical.
+- Code: `scripts/lib/migrate_v0_*.py`; tests: `tests/test_migrate_v0_to_v1.py` with fixtures in `tests/fixtures/migrate/`.
+
+## Trajectory v1.1
+
+`schemas/trajectory_v1_1.schema.json` extends v1 for local-agent runs with required `execution` and `execution_provenance` blocks; `validate_jsonl.py` picks it for `schema_version` `1.1` / `v1.1`. See [Hermes Local-Agent Ingestion](Hermes-Local-Agent-Ingestion).
+
 ## See also
 
 - [Trajectory JSON Schema](Trajectory-JSON-Schema) — PR Trajectory v0
 - [Event Collector](Event-Collector)
 - [Eligibility Ledger](Eligibility-Ledger)
 - [Dataset Validator](Dataset-Validator)
+- [Hermes Local-Agent Ingestion](Hermes-Local-Agent-Ingestion)
 
 ---
 
-*Last updated: September 17, 2026*
-*Updated by: KAI (wiki refresh)*
-*Package tip: `ecf551e` (main @ 0.6.0)*
+*Last updated: 2026-10-15*
+*Updated by: Wiki Keeper (Grok Bot), written from the code*
+*Sources: package tip `58ffcb3` (main @ 0.6.0). Earlier page body from the Cubic AI Wiki mirror (2026-08-02) and KAI refresh (2026-09-16 @ `ecf551e`); re-checked against the code where it changed.*

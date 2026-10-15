@@ -129,9 +129,13 @@ All hygienic data must conform to the `pr_trajectory_v0` schema. This ensures th
 
 Sources: [schemas/pr_trajectory.schema.json:15-150](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/schemas/pr_trajectory.schema.json#L15-L150), [datasets/examples/trajectory-v0-example.json](https://github.com/rmems/operation-prometheus/blob/60ba1a34764b078bbed901717d74932426aa1923/datasets/examples/trajectory-v0-example.json)
 
+## Trainable Hermes exports (GH#74–#76)
+
+Local Hermes runs become trainable rows only after an accepted [local-model admission](Local-Model-Admission) and independent verification. The observable-action export keeps user, assistant, and tool messages and excludes hidden reasoning, secrets, credentials, local paths, private URIs, and cloud fallback. Hermes `completed` is execution metadata, not a successful outcome. Raw traces stay outside Git. See [Hermes Local-Agent Ingestion](Hermes-Local-Agent-Ingestion).
+
 ## Licensing
 
-The repository is licensed under **Apache-2.0** (`LICENSE`, added GH#62); `NOTICE` carries source-license attribution. Trajectory records carry their own `license` field (required in [Trajectory v1](Trajectory-v1-Schema)) so dataset consumers can filter by source license.
+The repository is licensed under **Apache-2.0** (`LICENSE`, added GH#62); `NOTICE` carries source-license attribution. Trajectory records carry their own `license` field (required in [Trajectory v1](Trajectory-v1-Schema)) so dataset consumers can filter by source license. The [Hugging Face export](Hugging-Face-Export) injects a per-record `source_license` and makes no blanket license claim (`license_name: mixed-per-record`).
 
 ## Summary
 
@@ -158,6 +162,6 @@ The following files were used as context for generating this wiki page:
 
 ---
 
-*Last updated: September 17, 2026*
-*Updated by: KAI (wiki refresh)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/operation-prometheus) · local export `rmems-operation-prometheus-wiki-v1.md` · package tip `ecf551e` (main @ 0.6.0)*
+*Last updated: 2026-10-15*
+*Updated by: Wiki Keeper (Grok Bot), written from the code*
+*Sources: package tip `58ffcb3` (main @ 0.6.0). Earlier page body from the Cubic AI Wiki mirror (2026-08-02) and KAI refresh (2026-09-16 @ `ecf551e`); re-checked against the code where it changed.*
