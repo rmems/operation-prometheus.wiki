@@ -124,5 +124,10 @@ The following files were used as context for generating this wiki page:
 ---
 
 *Last updated: 2026-10-15*
-*Updated by: Wiki Keeper (Grok Bot), written from the code*
 *Sources: package tip `58ffcb3` (main @ 0.6.0). Earlier page body from the Cubic AI Wiki mirror (2026-08-02) and KAI refresh (2026-09-16 @ `ecf551e`); re-checked against the code where it changed.*
+
+## Open-SWE-Traces curated v0
+
+The checked-in extraction contains 300 resolved upstream Python and Rust trajectories from a pinned NVIDIA Open-SWE-Traces revision. The card records the filter funnel, contamination checks, dataset license, and per-row SPDX provenance. Use the matching manifest and card when consuming the JSONL artifact so the subset can be traced to its source and filtering policy.
+
+[docs/source-repos/open-swe-traces.md](https://github.com/rmems/operation-prometheus/blob/9835ae0698efc6a43feef8df44d9b96fce0b3e0a/docs/source-repos/open-swe-traces.md) | [datasets/cards/open-swe-traces-trajectories-v0.md](https://github.com/rmems/operation-prometheus/blob/9835ae0698efc6a43feef8df44d9b96fce0b3e0a/datasets/cards/open-swe-traces-trajectories-v0.md) | [datasets/manifests/open-swe-traces-v0.manifest.json](https://github.com/rmems/operation-prometheus/blob/9835ae0698efc6a43feef8df44d9b96fce0b3e0a/datasets/manifests/open-swe-traces-v0.manifest.json)

@@ -6,8 +6,6 @@
 
 Software-engineering trajectory forge: extract high-signal artifacts from public repositories into structured datasets for coding assistants, research agents, and neuromorphic experiments.
 
-*Wiki refreshed from the code: **2026-10-15** (Wiki Keeper (Grok Bot)); earlier refresh 2026-09-16 (KAI); original 2026-08-02 mirror via Cubic AI Wiki export*
-
 | | |
 |--|--|
 | **Version** | 0.6.0 (collector/library `scripts/lib/__init__.py`) |
@@ -99,9 +97,15 @@ Issue → Implementation → Review → Fix → Validation → Merge
 - Mirrored by: Grok Build: Grok 4.5 (high)
 - Mirror date: 2026-08-02
 
-
 ---
 
 *Last updated: 2026-10-15*
-*Updated by: Wiki Keeper (Grok Bot), written from the code*
 *Sources: package tip `58ffcb3` (main @ 0.6.0) · earlier: Cubic AI Wiki export, KAI refresh @ `ecf551e`*
+
+## Latest documentation refresh
+
+- [Open-SWE-Traces curated v0](Dataset-Cards-and-Manifests#open-swe-traces-curated-v0)
+- [Devin DeepWiki](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/operation-prometheus?branch=main)
+- [Repository revision reviewed](https://github.com/rmems/operation-prometheus/tree/9835ae0698efc6a43feef8df44d9b96fce0b3e0a)
+
+*Wiki updates by Codex (OpenAI).*
