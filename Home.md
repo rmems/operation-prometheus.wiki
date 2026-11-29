@@ -1,6 +1,8 @@
-![operation-prometheus banner](images/banner.jpg)
-
 # operation-prometheus
+
+![An archival conveyor of document bundles passing through a verification lens toward a neatly organized dataset shelf](assets/wiki-cover.png)
+
+*Wiki cover illustration by Codex (OpenAI).*
 
 [![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/operation-prometheus?branch=main)
 
